@@ -10,22 +10,13 @@ import react from '@vitejs/plugin-react';
  */
 function cspPlugin(apiOrigin: string): Plugin {
   const extra = apiOrigin ? ' ' + apiOrigin : '';
-  const policy = [
-    "default-src 'self'",
-    "script-src 'self' 'unsafe-inline'",
-    "style-src 'self' 'unsafe-inline'",
-    "img-src 'self' data: blob:" + extra,
-    "font-src 'self' data:",
-    "connect-src 'self'" + extra,
-    "object-src 'none'",
-    "base-uri 'self'",
-    "frame-ancestors 'none'",
-    "form-action 'self'",
-  ].join('; ');
   return {
     name: 'clawhunt-inject-csp',
     transformIndexHtml(html: string) {
-      return html.replace('__CSP_POLICY__', policy);
+      if (!apiOrigin) return html;
+      return html
+        .replace("connect-src 'self'", "connect-src 'self'" + extra)
+        .replace("img-src 'self' data: blob:", "img-src 'self' data: blob:" + extra);
     },
   };
 }

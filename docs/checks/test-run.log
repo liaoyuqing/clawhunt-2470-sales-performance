@@ -1,26 +1,27 @@
 
  RUN  v2.1.4 .
 
- ✓ src/sales/performance/__tests__/money.test.ts > 金额格式化（分 → 千分位字符串） > 整元金额加千分位分隔符
- ✓ src/sales/performance/__tests__/money.test.ts > 金额格式化（分 → 千分位字符串） > 不足一元时补两位小数
- ✓ src/sales/performance/__tests__/money.test.ts > 金额格式化（分 → 千分位字符串） > 零与负数保留符号
- ✓ src/sales/performance/__tests__/money.test.ts > 金额格式化（分 → 千分位字符串） > 带货币符号展示，冲回为 -¥ 前缀
- ✓ src/sales/performance/__tests__/money.test.ts > 金额格式化（分 → 千分位字符串） > 个数加千分位且不带小数
+ ✓ src/sales/performance/__tests__/session.test.ts > 登录态与角色来源 > mock 模式下 ?view= 可选择演示身份，默认顾问
+ ✓ src/sales/performance/__tests__/session.test.ts > 登录态与角色来源 > http 模式完全忽略 URL 身份，缺少后端角色时抛错拒绝渲染
+ ✓ src/sales/performance/__tests__/session.test.ts > 登录态与角色来源 > http 模式只采用后端角色，URL 参数不参与判定
  ✓ src/sales/performance/__tests__/delta.test.ts > 与上一周期的变化 > 本期高于上一周期为 up
  ✓ src/sales/performance/__tests__/delta.test.ts > 与上一周期的变化 > 本期低于上一周期为 down
  ✓ src/sales/performance/__tests__/delta.test.ts > 与上一周期的变化 > 上一周期为 0 时没有百分比（界面显示「—」）
  ✓ src/sales/performance/__tests__/delta.test.ts > 与上一周期的变化 > 持平给 flat 与 0 百分比
  ✓ src/sales/performance/__tests__/delta.test.ts > 与上一周期的变化 > 百分比格式化带正负号与一位小数
- ✓ src/sales/performance/__tests__/session.test.ts > 登录态与角色来源 > mock 模式下 ?view= 可选择演示身份，默认顾问
- ✓ src/sales/performance/__tests__/session.test.ts > 登录态与角色来源 > http 模式忽略 URL 身份，角色只能来自接口返回
- ✓ src/sales/performance/__tests__/consistency.test.ts > 指标、榜单与合同明细的口径一致性（同一接口返回） > 合同明细净额、榜单合计与签约额卡片三者相等，合同数等于签约合同条数
+ ✓ src/sales/performance/__tests__/money.test.ts > 金额格式化（分 → 千分位字符串） > 整元金额加千分位分隔符
+ ✓ src/sales/performance/__tests__/money.test.ts > 金额格式化（分 → 千分位字符串） > 不足一元时补两位小数
+ ✓ src/sales/performance/__tests__/money.test.ts > 金额格式化（分 → 千分位字符串） > 零与负数保留符号
+ ✓ src/sales/performance/__tests__/money.test.ts > 金额格式化（分 → 千分位字符串） > 带货币符号展示，冲回为 -¥ 前缀
+ ✓ src/sales/performance/__tests__/money.test.ts > 金额格式化（分 → 千分位字符串） > 个数加千分位且不带小数
+ ✓ src/sales/performance/__tests__/csp.test.ts > 内容安全策略（CSP） > index.html 直接声明 Content-Security-Policy 且包含最小指令集
+ ✓ src/sales/performance/__tests__/csp.test.ts > 内容安全策略（CSP） > 构建插件按环境变量追加后端源，仓库不写死主机名
  ✓ src/sales/performance/__tests__/trendOption.test.ts > 12 个周期趋势图 option > 24 个周期只取最近 12 个
  ✓ src/sales/performance/__tests__/trendOption.test.ts > 12 个周期趋势图 option > 柱状图数据等于最近 12 期签约额，柱子数为 12
  ✓ src/sales/performance/__tests__/trendOption.test.ts > 12 个周期趋势图 option > 横轴标签为 12 个周期的中文标签
  ✓ src/sales/performance/__tests__/trendOption.test.ts > 12 个周期趋势图 option > 悬停提示显示精确金额（不做四舍五入）
  ✓ src/sales/performance/__tests__/trendOption.test.ts > 12 个周期趋势图 option > 纵轴用万 / 亿简写但不影响提示框精度
- ✓ src/sales/performance/__tests__/csp.test.ts > 内容安全策略（CSP） > index.html 声明 Content-Security-Policy
- ✓ src/sales/performance/__tests__/csp.test.ts > 内容安全策略（CSP） > 构建插件注入最小指令集，且后端源来自环境变量
+ ✓ src/sales/performance/__tests__/consistency.test.ts > 指标、榜单与合同明细的口径一致性（同一接口返回） > 合同明细净额、榜单合计与签约额卡片三者相等，合同数等于签约合同条数
  ✓ src/sales/performance/__tests__/sourceHygiene.test.ts > 前端不做聚合计算的源码约束 > 展示组件与页面里不出现 reduce 求和
  ✓ src/sales/performance/__tests__/sourceHygiene.test.ts > 前端不做聚合计算的源码约束 > 金额求和只发生在接口桩（模拟后端聚合）里
  ✓ src/sales/performance/__tests__/sourceHygiene.test.ts > 前端不做聚合计算的源码约束 > 页面只通过 fetchPerformance 取数，不直接读 mock
@@ -43,39 +44,39 @@
  ✓ src/sales/performance/__tests__/contractTable.test.tsx > 计入业绩的合同列表 > 签约行金额为正数且不带冲回样式
  ✓ src/sales/performance/__tests__/contractTable.test.tsx > 计入业绩的合同列表 > 签署完成时间按 YYYY-MM-DD HH:mm 原样展示
  ✓ src/sales/performance/__tests__/contractTable.test.tsx > 计入业绩的合同列表 > 行数据与入参一一对应（不做二次聚合）
- ✓ src/sales/performance/__tests__/page.test.tsx > 业绩看板页面 > AC1 页面同时展示口径说明原文与 3 张指标卡片
  ✓ src/sales/performance/__tests__/leaderboard.test.tsx > 签约排行榜 > 列出名次 / 顾问 / 签约额 / 合同数 / 工位数 五列
  ✓ src/sales/performance/__tests__/leaderboard.test.tsx > 签约排行榜 > 前三名使用奖牌图标，第四名起显示纯数字
  ✓ src/sales/performance/__tests__/leaderboard.test.tsx > 签约排行榜 > 本人所在行高亮且只有一行（AC2）
  ✓ src/sales/performance/__tests__/leaderboard.test.tsx > 签约排行榜 > 签约额按千分位展示人民币
  ✓ src/sales/performance/__tests__/leaderboard.test.tsx > 签约排行榜 > 名次按签约额降序与数据一致
+ ✓ src/sales/performance/__tests__/roleScope.test.tsx > 角色视角与范围切换可见性 > AC4 顾问视角不渲染范围切换控件（scope-switch 节点数为 0）
+ ✓ src/sales/performance/__tests__/page.test.tsx > 业绩看板页面 > AC1 页面同时展示口径说明原文与 3 张指标卡片
  ✓ src/sales/performance/__tests__/periodToolbar.test.tsx > 顶部周期与范围切换 > 切换到「季」时回调返回 quarter
  ✓ src/sales/performance/__tests__/periodToolbar.test.tsx > 顶部周期与范围切换 > 周期选择器绑定当前周期
  ✓ src/sales/performance/__tests__/periodToolbar.test.tsx > 顶部周期与范围切换 > showScopeSwitch 为 true 时渲染范围切换并提供三个选项
  ✓ src/sales/performance/__tests__/periodToolbar.test.tsx > 顶部周期与范围切换 > showScopeSwitch 为 false 时完全不渲染范围切换（AC4）
- ✓ src/sales/performance/__tests__/roleScope.test.tsx > 角色视角与范围切换可见性 > AC4 顾问视角不渲染范围切换控件（scope-switch 节点数为 0）
- ✓ src/sales/performance/__tests__/periodToolbar.test.tsx > 顶部周期与范围切换 > 切换范围回调返回所选 scope
  ✓ src/sales/performance/__tests__/httpMode.test.tsx > http 数据源下的角色与可见范围安全 > URL 带 ?view=club_leader 也不会拿到会所负责人视角，角色取自接口
- ✓ src/sales/performance/__tests__/page.test.tsx > 业绩看板页面 > AC2 会所负责人视角本人所在行高亮且只有一行
+ ✓ src/sales/performance/__tests__/periodToolbar.test.tsx > 顶部周期与范围切换 > 切换范围回调返回所选 scope
  ✓ src/sales/performance/__tests__/roleScope.test.tsx > 角色视角与范围切换可见性 > S1 主管视角渲染范围切换（本人 / 团队 / 会所）
+ ✓ src/sales/performance/__tests__/page.test.tsx > 业绩看板页面 > AC2 会所负责人视角本人所在行高亮且只有一行
  ✓ src/sales/performance/__tests__/httpMode.test.tsx > http 数据源下的角色与可见范围安全 > 接口返回会所负责人时页面按后端角色渲染范围控件
- ✓ src/sales/performance/__tests__/page.test.tsx > 业绩看板页面 > AC3 冲回行金额为红色负数
  ✓ src/sales/performance/__tests__/roleScope.test.tsx > 角色视角与范围切换可见性 > S2 会所负责人视角渲染范围切换，默认统计范围为会所
- ✓ src/sales/performance/__tests__/httpMode.test.tsx > http 数据源下的角色与可见范围安全 > mock 模式仍允许 ?view= 选择演示身份（截图脚本依赖）
  ✓ src/sales/performance/__tests__/roleScope.test.tsx > 角色视角与范围切换可见性 > S3 顾问不传范围，接口按本人口径返回（排行榜只有本人 1 行）
  ✓ src/sales/performance/__tests__/roleScope.test.tsx > 角色视角与范围切换可见性 > S4 顾问视角顶部仍保留周期类型与周期选择
+ ✓ src/sales/performance/__tests__/httpMode.test.tsx > http 数据源下的角色与可见范围安全 > mock 模式仍允许 ?view= 选择演示身份（截图脚本依赖）
+ ✓ src/sales/performance/__tests__/page.test.tsx > 业绩看板页面 > AC3 冲回行金额为红色负数
  ✓ src/sales/performance/__tests__/page.test.tsx > 业绩看板页面 > 汇总值逐字等于接口返回（页面不做求和）
  ✓ src/sales/performance/__tests__/page.test.tsx > 业绩看板页面 > 趋势区渲染最近 12 个周期的文字等价数据
  ✓ src/sales/performance/__tests__/page.test.tsx > 业绩看板页面 > 合同列表含签约与冲回两种类型
  ✓ src/sales/performance/__tests__/page.test.tsx > 业绩看板页面 > 主管视角默认按团队取数（排行榜 8 行）
- ✓ src/sales/performance/__tests__/page.test.tsx > 业绩看板页面 > 主管切换范围到会所后重新取数（排行榜 12 行）
+ ✓ src/sales/performance/__tests__/page.test.tsx > 业绩看板页面 > 主管切换范围到会所后重新取数（排行榜 12 行） 304ms
  ✓ src/sales/performance/__tests__/page.test.tsx > 业绩看板页面 > 周期类型切到「年」后按年周期取数
  ✓ src/sales/performance/__tests__/page.test.tsx > 业绩看板页面 > 周期类型切到「季」后标题显示季度
 
  Test Files  15 passed (15)
-      Tests  70 passed (70)
-   Start at  02:06:10
-   Duration  19.69s (transform 11.29s, setup 6.30s, collect 89.67s, tests 3.35s, environment 11.64s, prepare 2.07s)
+      Tests  71 passed (71)
+   Start at  02:30:18
+   Duration  21.77s (transform 11.26s, setup 7.33s, collect 96.54s, tests 3.93s, environment 13.45s, prepare 2.12s)
 
 
 EXIT_CODE=0

@@ -1,10 +1,10 @@
 npm ci（干净副本，无 node_modules）
 
 --- npm ci ---
-added 217 packages in 3m
+added 217 packages in 1m
 EXIT_CODE=0
 
 --- npm run test ---
 Test Files  15 passed (15)
-Tests  70 passed (70)
+Tests  71 passed (71)
 EXIT_CODE=0

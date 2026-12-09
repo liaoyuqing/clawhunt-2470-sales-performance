@@ -1,6 +1,7 @@
 AC | 状态项 | 期望值 | 实测值 | 证据文件
 AC1 | 口径说明原文 | 与 constants.ts 逐字一致 | 一致（37 字符） | evidence/ac1.png
 AC1 | 指标卡片数量 | 3 | 3 | evidence/ac1.png
+趋势图 | Canvas 已绘制（非空白） | canvas 存在且像素非空 | 已绘制，非空像素占比 16% | evidence/ac1.png
 AC4 | 顾问视角范围切换控件数量 | 0 | 0 | evidence/ac4-test-output.txt
 AC2 | 本人所在行数量 | 1 | 1 | evidence/ac2.png
 AC2 | 本人行背景色 | rgba(234, 242, 255) 系高亮 | rgb(234, 242, 255) | evidence/ac2.png

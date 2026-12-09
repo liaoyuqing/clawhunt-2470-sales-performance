@@ -1,6 +1,5 @@
-// 登录态解析：mock 模式允许用 ?view= 选择演示身份（仅供演示与截图脚本）；
-// http 模式一律忽略 URL 中的身份参数，角色与可见范围只能来自接口返回的登录态，
-// 避免通过地址栏伪造身份、越权查看他人或全所数据。
+// 登录态解析：mock 数据源允许用 ?view= 覆盖演示身份；http 数据源完全忽略 URL 身份参数，
+// 角色只能来自接口返回的登录态，避免通过地址栏伪造身份、越权查看他人或全所数据。
 import type { Viewer, ViewerRole } from './types';
 
 export type DataSource = 'mock' | 'http';
@@ -8,6 +7,11 @@ export type DataSource = 'mock' | 'http';
 /** 数据源由构建期环境变量 VITE_DATA_SOURCE 决定，缺省 mock（演示）。 */
 export function dataSource(): DataSource {
   return import.meta.env.VITE_DATA_SOURCE === 'http' ? 'http' : 'mock';
+}
+
+/** 仅 mock 演示数据源允许用 ?view= 覆盖角色；接入真实后端时必须由后端登录态决定。 */
+export function isDemoRoleOverrideEnabled(): boolean {
+  return import.meta.env.VITE_DATA_SOURCE !== 'http';
 }
 
 export const VIEWER_PRESETS: Record<ViewerRole, Viewer> = {
@@ -20,14 +24,21 @@ export function viewerOfRole(role: ViewerRole): Viewer {
   return VIEWER_PRESETS[role];
 }
 
+const DEMO_VIEWS: Record<string, ViewerRole> = {
+  consultant: 'consultant',
+  supervisor: 'supervisor',
+  club_leader: 'club_leader',
+};
+
 /**
- * mock 模式：?view=consultant|supervisor|club_leader 选择演示身份，默认顾问。
- * http 模式：返回 null，页面必须等接口返回登录人后才渲染身份与范围控件。
+ * 演示模式：?view=consultant|supervisor|club_leader 选择演示身份，默认顾问。
+ * 真实模式：忽略 URL，只接受后端返回的角色；后端未给出角色时抛错，拒绝渲染。
  */
-export function resolveViewer(search: string): Viewer | null {
-  if (dataSource() === 'http') return null;
-  const role = new URLSearchParams(search).get('view');
-  if (role === 'supervisor') return VIEWER_PRESETS.supervisor;
-  if (role === 'club_leader') return VIEWER_PRESETS.club_leader;
-  return VIEWER_PRESETS.consultant;
+export function resolveViewer(search: string, backendRole?: ViewerRole): Viewer {
+  if (!isDemoRoleOverrideEnabled()) {
+    if (!backendRole) throw new Error('未从登录态取得角色，拒绝渲染');
+    return VIEWER_PRESETS[backendRole];
+  }
+  const role = DEMO_VIEWS[new URLSearchParams(search).get('view') ?? ''];
+  return VIEWER_PRESETS[role ?? 'consultant'];
 }

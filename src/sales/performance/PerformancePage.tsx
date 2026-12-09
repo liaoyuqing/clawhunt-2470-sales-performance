@@ -18,7 +18,7 @@ import { PeriodToolbar } from './components/PeriodToolbar';
 import { TrendChart } from './components/TrendChart';
 import { CALIBER_NOTE, canSwitchScope, ROLE_LABELS } from './constants';
 import { latestPeriod } from './periods';
-import { dataSource, resolveViewer } from './session';
+import { dataSource, isDemoRoleOverrideEnabled, resolveViewer } from './session';
 import type { PerformanceData, PeriodType, Scope, Viewer } from './types';
 
 type LoadState =
@@ -39,10 +39,12 @@ function defaultScopeFor(role: Viewer['role']): Scope {
 
 export function PerformancePage({ viewerOverride }: PerformancePageProps) {
   const httpMode = dataSource() === 'http';
-  const presetViewer = useMemo(
-    () => viewerOverride ?? resolveViewer(window.location.search),
-    [viewerOverride],
-  );
+  const demoMode = isDemoRoleOverrideEnabled();
+  // 演示模式从 URL 取身份；真实模式不读 URL，等接口返回登录人。
+  const presetViewer = useMemo(() => {
+    if (viewerOverride) return viewerOverride;
+    return demoMode ? resolveViewer(window.location.search) : null;
+  }, [viewerOverride, demoMode]);
   const [periodType, setPeriodType] = useState<PeriodType>('month');
   const [period, setPeriod] = useState<string>(latestPeriod('month'));
   // 用户显式选择的统计范围意向；实际可见范围以接口返回的 scope 为准。
@@ -51,7 +53,14 @@ export function PerformancePage({ viewerOverride }: PerformancePageProps) {
   const [reloadToken, setReloadToken] = useState(0);
 
   // http 模式：角色只认接口返回的登录态；mock 模式：?view= 覆盖接口桩默认身份。
-  const viewer = httpMode ? state.data?.viewer ?? null : presetViewer ?? state.data?.viewer;
+  const viewer = useMemo(() => {
+    if (viewerOverride) return viewerOverride;
+    if (httpMode) {
+      // 真实模式：角色只取接口返回的登录态，URL 参数被忽略；缺角色时 throw 拒绝渲染。
+      return state.data ? resolveViewer(window.location.search, state.data.viewer.role) : null;
+    }
+    return presetViewer ?? state.data?.viewer ?? null;
+  }, [viewerOverride, httpMode, presetViewer, state.data]);
   const showScopeSwitch = viewer ? canSwitchScope(viewer.role) : false;
   const scopeHint: Scope = requestedScope ?? (viewer ? defaultScopeFor(viewer.role) : 'self');
   const effectiveScope: Scope = state.data?.scope ?? scopeHint;

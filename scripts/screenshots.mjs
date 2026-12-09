@@ -82,6 +82,20 @@ async function main() {
       caliberText === CALIBER ? '一致（' + caliberText.length + ' 字符）' : '不一致：' + caliberText,
       'evidence/ac1.png');
     record('AC1', '指标卡片数量', '3', String(cardCount), 'evidence/ac1.png');
+    // 证据图里趋势图必须真的画出来：采样 canvas 像素，确认不是空画布。
+    const canvasStats = await page.evaluate(() => {
+      const el = document.querySelector('[data-testid="trend-chart"] canvas');
+      if (!el) return { found: false, ratio: 0 };
+      const ctx = el.getContext('2d');
+      if (!ctx) return { found: true, ratio: 0 };
+      const data = ctx.getImageData(0, 0, el.width, el.height).data;
+      let painted = 0;
+      for (let i = 3; i < data.length; i += 4) {
+        if (data[i] > 0) painted += 1;
+      }
+      return { found: true, ratio: Math.round((painted / (data.length / 4)) * 100) };
+    });
+    record('趋势图', 'Canvas 已绘制（非空白）', 'canvas 存在且像素非空', canvasStats.found ? '已绘制，非空像素占比 ' + canvasStats.ratio + '%' : '未找到 canvas', 'evidence/ac1.png');
     record('AC4', '顾问视角范围切换控件数量', '0', String(scopeCountConsultant), 'evidence/ac4-test-output.txt');
 
     // AC2 / AC3：会所负责人视角，本人行高亮与冲回行红色负数。

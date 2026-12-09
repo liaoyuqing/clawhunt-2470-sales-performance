@@ -9,8 +9,8 @@
 
  Test Files  1 passed (1)
       Tests  5 passed (5)
-   Start at  02:07:02
-   Duration  17.05s (transform 8.72s, setup 157ms, collect 13.22s, tests 593ms, environment 338ms, prepare 65ms)
+   Start at  02:32:01
+   Duration  22.41s (transform 8.63s, setup 460ms, collect 13.30s, tests 564ms, environment 744ms, prepare 134ms)
 
 
 EXIT_CODE=0
