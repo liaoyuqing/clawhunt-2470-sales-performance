@@ -2,12 +2,12 @@
 > clawhunt-2470-sales-performance@1.0.0 shot
 > node scripts/screenshots.mjs
 
-node.exe : (node:41924) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead t
+node.exe : (node:38876) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead t
 o security vulnerabilities, as the arguments are not escaped, only concatenated.
 At line:1 char:1
 + & "E:\node-v26/node.exe" "E:\node-v26/node_modules/npm/bin/npm-cli.js ...
 + ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    + CategoryInfo          : NotSpecified: ((node:41924) [D...y concatenated.:String) [], RemoteException
+    + CategoryInfo          : NotSpecified: ((node:38876) [D...y concatenated.:String) [], RemoteException
     + FullyQualifiedErrorId : NativeCommandError
  
 (Use `node --trace-deprecation ...` to show where the warning was created)

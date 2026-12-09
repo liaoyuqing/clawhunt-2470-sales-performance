@@ -1,7 +1,7 @@
 
  RUN  v2.1.4 .
 
- ✓ src/sales/performance/__tests__/roleScope.test.tsx > 角色视角与范围切换可见性 > AC4 顾问视角不渲染范围切换控件（scope-switch 节点数为 0）
+ ✓ src/sales/performance/__tests__/roleScope.test.tsx > 角色视角与范围切换可见性 > AC4 顾问视角不渲染范围切换控件（scope-switch 节点数为 0） 342ms
  ✓ src/sales/performance/__tests__/roleScope.test.tsx > 角色视角与范围切换可见性 > S1 主管视角渲染范围切换（本人 / 团队 / 会所）
  ✓ src/sales/performance/__tests__/roleScope.test.tsx > 角色视角与范围切换可见性 > S2 会所负责人视角渲染范围切换，默认统计范围为会所
  ✓ src/sales/performance/__tests__/roleScope.test.tsx > 角色视角与范围切换可见性 > S3 顾问不传范围，接口按本人口径返回（排行榜只有本人 1 行）
@@ -9,8 +9,8 @@
 
  Test Files  1 passed (1)
       Tests  5 passed (5)
-   Start at  03:54:58
-   Duration  26.65s (transform 9.12s, setup 391ms, collect 19.21s, tests 646ms, environment 1.85s, prepare 167ms)
+   Start at  05:01:06
+   Duration  33.43s (transform 11.58s, setup 473ms, collect 22.28s, tests 919ms, environment 1.50s, prepare 379ms)
 
 
 EXIT_CODE=0

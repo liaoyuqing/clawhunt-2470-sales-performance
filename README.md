@@ -26,7 +26,7 @@ npm run dev                             # 开发服务，端口 5288；终端会
 npm run preview                         # 预览生产构建
 ```
 
-可复现顺序固定为：`npm ci` → `npx playwright install chromium`（或 `npm run browser:install`）→ `npm run shot`。只跑测试、类型检查或构建时，第一、二步之后即可，无需浏览器。
+可复现顺序固定为：`npm ci` → `npx playwright install chromium`（或 `npm run browser:install`）→ `npm run shot`。只跑测试、类型检查或构建时，第一、二步之后即可，无需浏览器。生产构建：先设置 `VITE_DATA_SOURCE=http`（后端接口地址），再执行 `npm run build`。
 打开终端输出的地址后访问 `/sales/performance`。仓库默认 `VITE_DATA_SOURCE=mock`（演示数据源），此时可用 `?view=` 切换演示身份：
 
 | 参数 | 身份 | 范围切换 |
@@ -40,8 +40,9 @@ npm run preview                         # 预览生产构建
 ## 数据源、身份与安全
 
 - 环境变量见 `.env.example`：`VITE_DATA_SOURCE` 选择数据源（`mock` 默认，`http` 为真实后端），`VITE_API_BASE` 是后端基础地址，`VITE_API_ORIGIN` 是后端源，用于内容安全策略。
-- `VITE_DATA_SOURCE=mock` 时，`?view=` 只用于切换演示身份，便于评审与截图复现。
+- `VITE_DATA_SOURCE=mock` 只在开发构建（`npm run dev`，`import.meta.env.DEV`）中可用：此时 `?view=consultant|supervisor|club_leader` 可切换演示身份，便于评审与截图复现。**生产构建（`npm run build`）完全忽略 `?view=`**，角色与可见范围一律取接口登录态。
 - `VITE_DATA_SOURCE=http` 时，页面完全忽略 `?view=`，角色与可见范围只取自接口返回的 `viewer` 与 `scope` 字段；接口未返回角色时页面报错而不是降级放行。
+- 生产部署必须设置 `VITE_DATA_SOURCE=http` 后重新构建：生产构建如果仍指向 mock 演示源，会在启动时直接报错「生产构建禁止使用 mock 演示数据源」并拒绝渲染，不会以演示身份对外提供服务。mock 数据源仅用于开发与演示。
 - 数据范围由后端裁定：页面只发送周期与范围意向，汇总值与明细列表一律使用接口返回值，前端不按本地角色扩大或过滤数据。顾问、主管、会所负责人的可见范围均在服务端校验。
 - 内容安全策略：`index.html` 直接声明 CSP，`vite.config.ts` 在构建/开发时按 `VITE_API_ORIGIN` 追加后端源；固定 `default-src 'self'`、`object-src 'none'`、`base-uri 'self'`、`frame-ancestors 'none'`、`form-action 'self'`，`connect-src` 与 `img-src` 在 `'self' data:` 之外仅追加 `VITE_API_ORIGIN` 配置的源，不写死任何主机名。
 - 仓库为公开仓库（工单交付方式要求提供仓库链接）。仓库内出现的所有企业名、会所名、员工名、合同编号与金额均为程序生成的虚构演示数据，不来自任何真实企业、组织或个人；公开仓库中不含任何真实个人信息、企业信息、凭据或外部密钥。演示数据包含 45 名虚构员工、4 个虚构会所与若干虚构企业。
@@ -74,7 +75,7 @@ Response: { periodType, period, periodLabel, scope, viewer, metrics[], leaderboa
 ## 测试与取证
 
 ```bash
-npm run test      # vitest + Testing Library，15 个文件、71 个用例
+npm run test      # vitest + Testing Library，15 个文件、74 个用例
 npm run typecheck # tsc --noEmit
 npm run shot      # Playwright 真实浏览器截图，产物写入 evidence/ 与 docs/checks/ac-states.log
 ```

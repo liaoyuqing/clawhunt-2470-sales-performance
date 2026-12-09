@@ -18,7 +18,7 @@ import { PeriodToolbar } from './components/PeriodToolbar';
 import { TrendChart } from './components/TrendChart';
 import { CALIBER_NOTE, canSwitchScope, ROLE_LABELS } from './constants';
 import { latestPeriod } from './periods';
-import { dataSource, isDemoRoleOverrideEnabled, resolveViewer } from './session';
+import { assertRuntimeConfig, dataSource, isDemoRoleOverrideEnabled, resolveViewer } from './session';
 import type { PerformanceData, PeriodType, Scope, Viewer } from './types';
 
 type LoadState =
@@ -38,6 +38,8 @@ function defaultScopeFor(role: Viewer['role']): Scope {
 }
 
 export function PerformancePage({ viewerOverride }: PerformancePageProps) {
+  // 生产构建配 mock 源时拒绝渲染，避免 ?view= 演示身份进入生产。
+  assertRuntimeConfig();
   const httpMode = dataSource() === 'http';
   const demoMode = isDemoRoleOverrideEnabled();
   // 演示模式从 URL 取身份；真实模式不读 URL，等接口返回登录人。
