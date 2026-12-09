@@ -18,7 +18,7 @@ npm run build    # 类型检查 + 生产构建，产物在 dist/
 npm run preview  # 预览生产构建
 ```
 
-打开终端输出的地址后访问 `/sales/performance`。可用 `?view=` 切换演示身份：
+打开终端输出的地址后访问 `/sales/performance`。仓库默认 `VITE_DATA_SOURCE=mock`（演示数据源），此时可用 `?view=` 切换演示身份：
 
 | 参数 | 身份 | 范围切换 |
 | --- | --- | --- |
@@ -27,6 +27,15 @@ npm run preview  # 预览生产构建
 | `?view=club_leader` | 会所负责人 周启 | 本人 / 团队 / 会所，默认会所 |
 
 启动后预期输出：Vite 打印服务就绪信息与访问地址；浏览器打开页面可见标题「业绩看板」、3 张指标卡片、口径说明、排行榜、柱状图与合同明细。
+
+## 数据源、身份与安全
+
+- 环境变量见 `.env.example`：`VITE_DATA_SOURCE` 选择数据源（`mock` 默认，`http` 为真实后端），`VITE_API_BASE` 是后端基础地址，`VITE_API_ORIGIN` 是后端源，用于内容安全策略。
+- `VITE_DATA_SOURCE=mock` 时，`?view=` 只用于切换演示身份，便于评审与截图复现。
+- `VITE_DATA_SOURCE=http` 时，页面完全忽略 `?view=`，角色与可见范围只取自接口返回的 `viewer` 与 `scope` 字段；接口未返回角色时页面报错而不是降级放行。
+- 数据范围由后端裁定：页面只发送周期与范围意向，汇总值与明细列表一律使用接口返回值，前端不按本地角色扩大或过滤数据。顾问、主管、会所负责人的可见范围均在服务端校验。
+- 内容安全策略：`index.html` 声明 CSP，由 `vite.config.ts` 在构建和开发时注入；固定 `default-src 'self'`、`object-src 'none'`、`base-uri 'self'`、`frame-ancestors 'none'`、`form-action 'self'`，`connect-src` 与 `img-src` 在 `'self'` 之外仅追加 `VITE_API_ORIGIN` 配置的源，不写死任何主机名。
+- 仓库为公开仓库（工单交付方式要求提供仓库链接），仓库内仅含虚构数据（45 名虚构员工、4 个虚构会所与虚构企业），不含真实个人信息、凭据或外部密钥。
 
 ## 页面结构与口径
 
@@ -51,17 +60,17 @@ Response: { periodType, period, periodLabel, scope, viewer, metrics[], leaderboa
 ```
 
 接入真实服务时只需替换 `fetchPerformance` 的实现（把 `createMockPerformance` 换成真实请求），`types.ts` 中的字段即为前后端约定；其余代码无需改动。顾问视角下页面固定按本人口径请求（`scope=self`）。
-接口未就绪时保留接口桩，并保留 180ms 的模拟时延以覆盖加载态。
+接口未就绪时保留接口桩，并保留 180ms 的模拟时延以覆盖加载态。真实模式下取数不做任何前端降级：接口失败即展示错误态并提供重试。
 
 ## 测试与取证
 
 ```bash
-npm run test      # vitest + Testing Library，63 个用例
+npm run test      # vitest + Testing Library，15 个文件、70 个用例
 npm run typecheck # tsc --noEmit
 npm run shot      # Playwright 真实浏览器截图，产物写入 evidence/ 与 docs/checks/ac-states.log
 ```
 
-- 组件测试位于 `src/sales/performance/__tests__/`，覆盖金额格式化、环比、卡片、排行榜、合同明细、周期切换、角色可见性与页面级渲染。
+- 组件测试位于 `src/sales/performance/__tests__/`，覆盖金额格式化、环比、卡片、排行榜、合同明细、周期切换、角色可见性、页面级渲染，以及 http 模式下忽略 URL 身份、CSP 指令集与登录态来源等安全用例。
 - `npm run shot` 会自行启动开发服务、按 AC 逐条截图并断言页面实测值（口径文字、卡片数量、本人行高亮、冲回金额与颜色、范围切换可见性），同时监听浏览器 page error，出现任何页面运行错误或断言不一致即以非零码退出。
 - 证据文件：`evidence/ac1.png`（顾问视角整页）、`evidence/ac2.png`（会所负责人排行榜，本人行高亮）、`evidence/ac3.png`（合同明细，冲回红色负数）、`evidence/supervisor-scope.png`（主管视角整页，含本人 / 团队 / 会所范围切换）、`evidence/trend-tooltip.png`（柱状图悬停提示）、`evidence/ac4-test-output.txt`（顾问视角无范围切换的组件测试日志）、`docs/checks/ac-states.log`（逐条状态表）。
 - `npm run checks` 依次执行测试、类型检查、构建与 AC4 定向测试，把真实输出写入 `docs/checks/test-run.log`、`docs/checks/tsc.log`、`docs/checks/build.log`、`evidence/ac4-test-output.txt`，每个文件末尾带 `EXIT_CODE=`；日志中的工程绝对路径已归一为 `.`。
@@ -75,6 +84,7 @@ src/sales/performance/
   components/     指标卡片、周期工具条、排行榜、趋势图、合同明细、奖牌图标、环比徽标
   __tests__/      组件与页面测试
   constants.ts    口径说明、周期与范围选项、角色权限
+  session.ts      数据源判定与演示身份解析（http 模式忽略 URL 身份）
   money.ts        分 → 千分位字符串
   periods.ts      周期计算与标签
   PerformancePage.tsx  页面容器（取数、状态、角色可见性）
@@ -87,6 +97,7 @@ docs/checks/      机器可读状态日志
 ## 边界说明
 
 - 演示数据由接口桩生成（确定性伪随机），换周期、换范围、换角色都会得到不同但稳定的数值；真实环境应替换为后端数据。
+- 权限与可见范围在真实模式下由后端裁定，前端只做展示层的控件可见性（主管与会所负责人可切换范围），不承担鉴权职责。
 - 合同明细为接口返回的当期全部合同（演示数据量小，未做分页）；真实环境如分页，卡片与榜单仍取接口统计值。
 - 签约合同数按「签约合同」计（冲回不计入）；每位顾问在期内有 1~2 份签约合同，明细金额之和等于其签约额。榜首合同有 20% 金额被冲回，冲回行以负数单列并带「（冲回）」编号后缀。
 - 榜单名次与签约额来自接口，前端只排序展示接口给出的顺序。

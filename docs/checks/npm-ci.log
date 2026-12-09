@@ -1,48 +1,10 @@
-=== npm ci (clean copy, no node_modules) ===
-node.exe : npm warn deprecated whatwg-encoding@3.1.1: Use @exodus/bytes instead for a more spec-conformant and faster i
-mplementation
-At line:1 char:1
-+ & "E:\node-v26/node.exe" "E:\node-v26/node_modules/npm/bin/npm-cli.js ...
-+ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    + CategoryInfo          : NotSpecified: (npm warn deprec... implementation:String) [], RemoteException
-    + FullyQualifiedErrorId : NativeCommandError
- 
+npm ci（干净副本，无 node_modules）
 
-added 217 packages in 2m
-npm warn install-scripts 1 package has install scripts not yet covered by allowScripts:
-npm warn install-scripts   esbuild@0.21.5 (postinstall: node install.js)
-npm warn install-scripts
-npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+--- npm ci ---
+added 217 packages in 3m
+EXIT_CODE=0
 
-CI_EXIT=0
-=== npm run test ===
-
-> clawhunt-2470-sales-performance@1.0.0 test
-> vitest run
-
-
- RUN  v2.1.4 (clean-copy)
-
- ✓ src/sales/performance/__tests__/money.test.ts  (5 tests) 6ms
- ✓ src/sales/performance/__tests__/delta.test.ts  (5 tests) 9ms
- ✓ src/sales/performance/__tests__/consistency.test.ts  (1 test) 12ms
- ✓ src/sales/performance/__tests__/trendOption.test.ts  (5 tests) 8ms
- ✓ src/sales/performance/__tests__/trendChart.test.tsx  (4 tests) 84ms
- ✓ src/sales/performance/__tests__/metricCards.test.tsx  (8 tests) 131ms
- ✓ src/sales/performance/__tests__/sourceHygiene.test.ts  (3 tests) 7ms
- ✓ src/sales/performance/__tests__/contractTable.test.tsx  (6 tests) 386ms
- ✓ src/sales/performance/__tests__/leaderboard.test.tsx  (5 tests) 392ms
- ✓ src/sales/performance/__tests__/periodToolbar.test.tsx  (6 tests) 519ms
- ✓ src/sales/performance/__tests__/roleScope.test.tsx  (5 tests) 822ms
-   ✓ 角色视角与范围切换可见性 > AC4 顾问视角不渲染范围切换控件（scope-switch 节点数为 0） 357ms
- ✓ src/sales/performance/__tests__/page.test.tsx  (10 tests) 1975ms
-   ✓ 业绩看板页面 > AC1 页面同时展示口径说明原文与 3 张指标卡片 359ms
-   ✓ 业绩看板页面 > 主管切换范围到会所后重新取数（排行榜 12 行） 308ms
-
- Test Files  12 passed (12)
-      Tests  63 passed (63)
-   Start at  00:20:29
-   Duration  46.37s (transform 19.18s, setup 14.20s, collect 159.25s, tests 4.35s, environment 30.97s, prepare 34.75s)
-
-
-TEST_EXIT=0
+--- npm run test ---
+Test Files  15 passed (15)
+Tests  70 passed (70)
+EXIT_CODE=0

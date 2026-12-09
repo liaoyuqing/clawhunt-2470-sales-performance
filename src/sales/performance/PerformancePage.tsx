@@ -4,7 +4,9 @@
  * 顶部：周期类型（月 / 季 / 年）+ 统计周期；主管与会所负责人额外有范围切换（本人 / 团队 / 会所），
  * 顾问视角不渲染范围控件（顾问固定按本人口径）。
  * 主体：3 张指标卡 + 口径说明 + 排行榜 + 12 周期趋势 + 计入业绩的合同列表。
- * 所有汇总值都取自接口（fetchPerformance），组件里不做任何求和。
+ *
+ * 权限与数据边界：角色只来自接口返回的登录态（http 模式忽略 ?view=），
+ * 汇总值与明细全部由接口返回，页面不做本地过滤；统计范围以接口回传的 scope 为准。
  */
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Button } from 'tdesign-react';
@@ -16,7 +18,7 @@ import { PeriodToolbar } from './components/PeriodToolbar';
 import { TrendChart } from './components/TrendChart';
 import { CALIBER_NOTE, canSwitchScope, ROLE_LABELS } from './constants';
 import { latestPeriod } from './periods';
-import { resolveViewer } from './session';
+import { dataSource, resolveViewer } from './session';
 import type { PerformanceData, PeriodType, Scope, Viewer } from './types';
 
 type LoadState =
@@ -25,7 +27,7 @@ type LoadState =
   | { status: 'error'; data: null; message: string };
 
 export interface PerformancePageProps {
-  /** 覆盖登录人（测试与演示用）；不传则从地址栏 ?view= 解析。 */
+  /** 覆盖登录人（测试用）；不传时 mock 模式从地址栏 ?view= 解析，http 模式等接口返回。 */
   viewerOverride?: Viewer;
 }
 
@@ -36,25 +38,36 @@ function defaultScopeFor(role: Viewer['role']): Scope {
 }
 
 export function PerformancePage({ viewerOverride }: PerformancePageProps) {
-  const viewer = useMemo(
+  const httpMode = dataSource() === 'http';
+  const presetViewer = useMemo(
     () => viewerOverride ?? resolveViewer(window.location.search),
     [viewerOverride],
   );
   const [periodType, setPeriodType] = useState<PeriodType>('month');
   const [period, setPeriod] = useState<string>(latestPeriod('month'));
-  const [scope, setScope] = useState<Scope>(defaultScopeFor(viewer.role));
+  // 用户显式选择的统计范围意向；实际可见范围以接口返回的 scope 为准。
+  const [requestedScope, setRequestedScope] = useState<Scope | null>(null);
   const [state, setState] = useState<LoadState>({ status: 'loading', data: null });
   const [reloadToken, setReloadToken] = useState(0);
 
-  const showScopeSwitch = canSwitchScope(viewer.role);
-  const effectiveScope: Scope = showScopeSwitch ? scope : 'self';
+  // http 模式：角色只认接口返回的登录态；mock 模式：?view= 覆盖接口桩默认身份。
+  const viewer = httpMode ? state.data?.viewer ?? null : presetViewer ?? state.data?.viewer;
+  const showScopeSwitch = viewer ? canSwitchScope(viewer.role) : false;
+  const scopeHint: Scope = requestedScope ?? (viewer ? defaultScopeFor(viewer.role) : 'self');
+  const effectiveScope: Scope = state.data?.scope ?? scopeHint;
+  const requestScope: Scope | undefined = httpMode ? requestedScope ?? undefined : scopeHint;
 
   useEffect(() => {
     const controller = new AbortController();
     let alive = true;
     setState((previous) => ({ status: 'loading', data: previous.data }));
     fetchPerformance(
-      { viewer, periodType, period, scope: effectiveScope },
+      {
+        viewer: httpMode ? undefined : presetViewer ?? undefined,
+        periodType,
+        period,
+        scope: requestScope,
+      },
       controller.signal,
     )
       .then((data) => {
@@ -71,7 +84,7 @@ export function PerformancePage({ viewerOverride }: PerformancePageProps) {
       alive = false;
       controller.abort();
     };
-  }, [viewer, periodType, period, effectiveScope, reloadToken]);
+  }, [httpMode, presetViewer, periodType, period, requestScope, reloadToken]);
 
   const handlePeriodTypeChange = useCallback((next: PeriodType) => {
     setPeriodType(next);
@@ -88,8 +101,14 @@ export function PerformancePage({ viewerOverride }: PerformancePageProps) {
         <div className="perf-header__title">
           <h1 className="perf-title">业绩看板</h1>
           <p className="perf-subtitle" data-testid="viewer-line">
-            当前登录：{viewer.name}（{ROLE_LABELS[viewer.role]}）
-            {periodLabelText ? ' · 统计周期 ' + periodLabelText : null}
+            {viewer
+              ? '当前登录：' +
+                viewer.name +
+                '（' +
+                ROLE_LABELS[viewer.role] +
+                '）' +
+                (periodLabelText ? ' · 统计周期 ' + periodLabelText : '')
+              : '正在校验登录态…'}
           </p>
         </div>
         <PeriodToolbar
@@ -99,7 +118,7 @@ export function PerformancePage({ viewerOverride }: PerformancePageProps) {
           showScopeSwitch={showScopeSwitch}
           onPeriodTypeChange={handlePeriodTypeChange}
           onPeriodChange={setPeriod}
-          onScopeChange={setScope}
+          onScopeChange={setRequestedScope}
         />
       </header>
 
