@@ -1,0 +1,18 @@
+node_modules/
+.venv/
+.cache/
+dist/
+.vite/
+*.local.log
+coverage/
+test-results/
+.DS_Store
+
+# 本地产物
+.shot*.log
+.hyg.log
+.vitest-*.log
+.tsc.log
+.build.log
+test-results/
+playwright-report/
