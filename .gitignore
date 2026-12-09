@@ -10,6 +10,9 @@ test-results/
 
 # 本地产物
 .shot*.log
+.queue-watch.log
+.push-watch.log
+*.watch.log
 .hyg.log
 .vitest-*.log
 .tsc.log
