@@ -62,7 +62,7 @@ npm run shot      # Playwright 真实浏览器截图，产物写入 evidence/ �
 ```
 
 - 组件测试位于 `src/sales/performance/__tests__/`，覆盖金额格式化、环比、卡片、排行榜、合同明细、周期切换、角色可见性与页面级渲染。
-- `npm run shot` 会自行启动开发服务、按 AC 逐条截图并断言页面实测值（口径文字、卡片数量、本人行高亮、冲回金额与颜色、范围切换可见性），任一断言不通过即以非零码退出。
+- `npm run shot` 会自行启动开发服务、按 AC 逐条截图并断言页面实测值（口径文字、卡片数量、本人行高亮、冲回金额与颜色、范围切换可见性），同时监听浏览器 page error，出现任何页面运行错误或断言不一致即以非零码退出。
 - 证据文件：`evidence/ac1.png`（顾问视角整页）、`evidence/ac2.png`（会所负责人排行榜，本人行高亮）、`evidence/ac3.png`（合同明细，冲回红色负数）、`evidence/supervisor-scope.png`（主管视角整页，含本人 / 团队 / 会所范围切换）、`evidence/trend-tooltip.png`（柱状图悬停提示）、`evidence/ac4-test-output.txt`（顾问视角无范围切换的组件测试日志）、`docs/checks/ac-states.log`（逐条状态表）。
 - `npm run checks` 依次执行测试、类型检查、构建与 AC4 定向测试，把真实输出写入 `docs/checks/test-run.log`、`docs/checks/tsc.log`、`docs/checks/build.log`、`evidence/ac4-test-output.txt`，每个文件末尾带 `EXIT_CODE=`；日志中的工程绝对路径已归一为 `.`。
 

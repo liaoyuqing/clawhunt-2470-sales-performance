@@ -69,6 +69,8 @@ async function main() {
   const browser = await chromium.launch();
   const context = await browser.newContext({ viewport: { width: 1440, height: 980 }, deviceScaleFactor: 2, locale: 'zh-CN' });
   const page = await context.newPage();
+  const pageErrors = [];
+  page.on('pageerror', (error) => pageErrors.push(String(error)));
   try {
     // AC1：顾问视角整页，含口径说明与 3 张指标卡片。
     await open(page, baseUrl, 'consultant');
@@ -119,6 +121,11 @@ async function main() {
     await page.screenshot({ path: join(EVIDENCE, 'supervisor-scope.png'), fullPage: true });
     record('AC4', '主管视角范围切换控件数量', '1', String(supervisorScope), 'evidence/supervisor-scope.png');
     record('AC4', '主管视角整页可见统计范围（本人 / 团队 / 会所）', '截图中三种范围可见', '已包含', 'evidence/supervisor-scope.png');
+
+    if (pageErrors.length) {
+      throw new Error('页面运行错误 ' + pageErrors.length + ' 个：' + pageErrors.join(' / '));
+    }
+    console.log('page errors: ' + pageErrors.length);
 
     const header = ['AC', '状态项', '期望值', '实测值', '证据文件'].join(' | ');
     writeFileSync(join(CHECKS, 'ac-states.log'), header + '\n' + rows.join('\n') + '\n', 'utf8');
