@@ -11,12 +11,16 @@
  ✓ src/sales/performance/__tests__/delta.test.ts > 与上一周期的变化 > 上一周期为 0 时没有百分比（界面显示「—」）
  ✓ src/sales/performance/__tests__/delta.test.ts > 与上一周期的变化 > 持平给 flat 与 0 百分比
  ✓ src/sales/performance/__tests__/delta.test.ts > 与上一周期的变化 > 百分比格式化带正负号与一位小数
+ ✓ src/sales/performance/__tests__/consistency.test.ts > 指标、榜单与合同明细的口径一致性（同一接口返回） > 合同明细净额、榜单合计与签约额卡片三者相等，合同数等于签约合同条数
  ✓ src/sales/performance/__tests__/trendOption.test.ts > 12 个周期趋势图 option > 24 个周期只取最近 12 个
  ✓ src/sales/performance/__tests__/trendOption.test.ts > 12 个周期趋势图 option > 柱状图数据等于最近 12 期签约额，柱子数为 12
  ✓ src/sales/performance/__tests__/trendOption.test.ts > 12 个周期趋势图 option > 横轴标签为 12 个周期的中文标签
  ✓ src/sales/performance/__tests__/trendOption.test.ts > 12 个周期趋势图 option > 悬停提示显示精确金额（不做四舍五入）
  ✓ src/sales/performance/__tests__/trendOption.test.ts > 12 个周期趋势图 option > 纵轴用万 / 亿简写但不影响提示框精度
- ✓ src/sales/performance/__tests__/consistency.test.ts > 指标、榜单与合同明细的口径一致性（同一接口返回） > 合同明细净额、榜单合计与签约额卡片三者相等，合同数等于签约合同条数
+ ✓ src/sales/performance/__tests__/trendChart.test.tsx > 趋势图组件 > 初始化 ECharts 并只投喂最近 12 期数据
+ ✓ src/sales/performance/__tests__/trendChart.test.tsx > 趋势图组件 > 页面提供 12 条文字等价数据（无障碍与可读证据）
+ ✓ src/sales/performance/__tests__/trendChart.test.tsx > 趋势图组件 > 卸载时销毁图表实例
+ ✓ src/sales/performance/__tests__/trendChart.test.tsx > 趋势图组件 > 图表容器存在且尺寸由样式驱动
  ✓ src/sales/performance/__tests__/metricCards.test.tsx > 指标卡片 > 固定渲染 3 张卡片（AC1）
  ✓ src/sales/performance/__tests__/metricCards.test.tsx > 指标卡片 > 卡片标题逐字正确
  ✓ src/sales/performance/__tests__/metricCards.test.tsx > 指标卡片 > 数值直接来自接口返回值并做千分位格式化，不做前端求和
@@ -25,10 +29,6 @@
  ✓ src/sales/performance/__tests__/metricCards.test.tsx > 指标卡片 > 下降为红色箭头（perf-delta--down + ▼）
  ✓ src/sales/performance/__tests__/metricCards.test.tsx > 指标卡片 > 上一周期为 0 时显示「—」且不出现箭头
  ✓ src/sales/performance/__tests__/metricCards.test.tsx > 指标卡片 > 上一周期数值也展示，便于核对口径
- ✓ src/sales/performance/__tests__/trendChart.test.tsx > 趋势图组件 > 初始化 ECharts 并只投喂最近 12 期数据
- ✓ src/sales/performance/__tests__/trendChart.test.tsx > 趋势图组件 > 页面提供 12 条文字等价数据（无障碍与可读证据）
- ✓ src/sales/performance/__tests__/trendChart.test.tsx > 趋势图组件 > 卸载时销毁图表实例
- ✓ src/sales/performance/__tests__/trendChart.test.tsx > 趋势图组件 > 图表容器存在且尺寸由样式驱动
  ✓ src/sales/performance/__tests__/sourceHygiene.test.ts > 前端不做聚合计算的源码约束 > 展示组件与页面里不出现 reduce 求和
  ✓ src/sales/performance/__tests__/sourceHygiene.test.ts > 前端不做聚合计算的源码约束 > 金额求和只发生在接口桩（模拟后端聚合）里
  ✓ src/sales/performance/__tests__/sourceHygiene.test.ts > 前端不做聚合计算的源码约束 > 页面只通过 fetchPerformance 取数，不直接读 mock
@@ -48,8 +48,8 @@
  ✓ src/sales/performance/__tests__/periodToolbar.test.tsx > 顶部周期与范围切换 > 周期选择器绑定当前周期
  ✓ src/sales/performance/__tests__/periodToolbar.test.tsx > 顶部周期与范围切换 > showScopeSwitch 为 true 时渲染范围切换并提供三个选项
  ✓ src/sales/performance/__tests__/periodToolbar.test.tsx > 顶部周期与范围切换 > showScopeSwitch 为 false 时完全不渲染范围切换（AC4）
- ✓ src/sales/performance/__tests__/page.test.tsx > 业绩看板页面 > AC1 页面同时展示口径说明原文与 3 张指标卡片
- ✓ src/sales/performance/__tests__/roleScope.test.tsx > 角色视角与范围切换可见性 > AC4 顾问视角不渲染范围切换控件（scope-switch 节点数为 0）
+ ✓ src/sales/performance/__tests__/roleScope.test.tsx > 角色视角与范围切换可见性 > AC4 顾问视角不渲染范围切换控件（scope-switch 节点数为 0） 335ms
+ ✓ src/sales/performance/__tests__/page.test.tsx > 业绩看板页面 > AC1 页面同时展示口径说明原文与 3 张指标卡片 309ms
  ✓ src/sales/performance/__tests__/periodToolbar.test.tsx > 顶部周期与范围切换 > 切换范围回调返回所选 scope
  ✓ src/sales/performance/__tests__/roleScope.test.tsx > 角色视角与范围切换可见性 > S1 主管视角渲染范围切换（本人 / 团队 / 会所）
  ✓ src/sales/performance/__tests__/page.test.tsx > 业绩看板页面 > AC2 会所负责人视角本人所在行高亮且只有一行
@@ -67,8 +67,8 @@
 
  Test Files  12 passed (12)
       Tests  63 passed (63)
-   Start at  00:36:40
-   Duration  58.10s (transform 16.98s, setup 30.94s, collect 205.00s, tests 3.60s, environment 40.34s, prepare 2.26s)
+   Start at  01:17:07
+   Duration  107.08s (transform 29.99s, setup 59.78s, collect 244.43s, tests 3.89s, environment 67.49s, prepare 14.01s)
 
 
 EXIT_CODE=0

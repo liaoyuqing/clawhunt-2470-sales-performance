@@ -63,7 +63,7 @@ export interface ContractTableProps {
   rows: ContractRow[];
 }
 
-// 计入业绩的合同列表：冲回行金额为红色负数（-¥xxx）。
+// 计入业绩的合同列表：冲回行金额为红色负数（形如 -¥203,000）。
 export function ContractTable({ rows }: ContractTableProps) {
   return (
     <section className="perf-section" data-testid="contract-section">

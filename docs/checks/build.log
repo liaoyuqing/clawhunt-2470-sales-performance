@@ -10,7 +10,7 @@ computing gzip size...
 dist/index.html                     0.41 kB │ gzip:   0.34 kB
 dist/assets/index-D-Jf_Tee.css    178.22 kB │ gzip:  19.51 kB
 dist/assets/index-3xjbrHuc.js   1,128.82 kB │ gzip: 360.18 kB
-✓ built in 29.73s
+✓ built in 29.86s
 
 (!) Some chunks are larger than 500 kB after minification. Consider:
 - Using dynamic import() to code-split the application
