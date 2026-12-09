@@ -16,7 +16,7 @@ function cspPlugin(apiOrigin: string): Plugin {
       if (!apiOrigin) return html;
       return html
         .replace("connect-src 'self'", "connect-src 'self'" + extra)
-        .replace("img-src 'self' data: blob:", "img-src 'self' data: blob:" + extra);
+        .replace("img-src 'self' data:", "img-src 'self' data:" + extra);
     },
   };
 }

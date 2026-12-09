@@ -34,7 +34,7 @@ npm run preview  # 预览生产构建
 - `VITE_DATA_SOURCE=mock` 时，`?view=` 只用于切换演示身份，便于评审与截图复现。
 - `VITE_DATA_SOURCE=http` 时，页面完全忽略 `?view=`，角色与可见范围只取自接口返回的 `viewer` 与 `scope` 字段；接口未返回角色时页面报错而不是降级放行。
 - 数据范围由后端裁定：页面只发送周期与范围意向，汇总值与明细列表一律使用接口返回值，前端不按本地角色扩大或过滤数据。顾问、主管、会所负责人的可见范围均在服务端校验。
-- 内容安全策略：`index.html` 直接声明 CSP，`vite.config.ts` 在构建/开发时按 `VITE_API_ORIGIN` 追加后端源；固定 `default-src 'self'`、`object-src 'none'`、`base-uri 'self'`、`frame-ancestors 'none'`、`form-action 'self'`，`connect-src` 与 `img-src` 在 `'self'` 之外仅追加 `VITE_API_ORIGIN` 配置的源，不写死任何主机名。
+- 内容安全策略：`index.html` 直接声明 CSP，`vite.config.ts` 在构建/开发时按 `VITE_API_ORIGIN` 追加后端源；固定 `default-src 'self'`、`object-src 'none'`、`base-uri 'self'`、`frame-ancestors 'none'`、`form-action 'self'`，`connect-src` 与 `img-src` 在 `'self' data:` 之外仅追加 `VITE_API_ORIGIN` 配置的源，不写死任何主机名。
 - 仓库为公开仓库（工单交付方式要求提供仓库链接），仓库内仅含虚构数据（45 名虚构员工、4 个虚构会所与虚构企业），不含真实个人信息、凭据或外部密钥。
 
 ## 页面结构与口径

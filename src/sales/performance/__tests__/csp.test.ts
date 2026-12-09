@@ -17,9 +17,9 @@ describe('内容安全策略（CSP）', () => {
     const html = Object.values(INDEX)[0] as string;
     expect(html).toContain('http-equiv="Content-Security-Policy"');
     expect(html).toContain("default-src 'self'");
-    expect(html).toContain("script-src 'self'");
+    expect(html).toContain("script-src 'self';");
     expect(html).toContain("style-src 'self' 'unsafe-inline'");
-    expect(html).toContain("img-src 'self' data: blob:");
+    expect(html).toContain("img-src 'self' data:");
     expect(html).toContain("connect-src 'self'");
     expect(html).toContain("object-src 'none'");
     expect(html).toContain("base-uri 'self'");
@@ -31,6 +31,6 @@ describe('内容安全策略（CSP）', () => {
     const config = Object.values(VITE_CONFIG)[0] as string;
     expect(config).toContain('VITE_API_ORIGIN');
     expect(config).toContain("connect-src 'self'");
-    expect(config).toContain("img-src 'self' data: blob:");
+    expect(config).toContain("img-src 'self' data:");
   });
 });
