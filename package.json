@@ -12,7 +12,8 @@
     "test:watch": "vitest",
     "typecheck": "tsc --noEmit",
     "shot": "node scripts/screenshots.mjs",
-    "checks": "node scripts/collect-checks.mjs"
+    "checks": "node scripts/collect-checks.mjs",
+    "browser:install": "playwright install chromium"
   },
   "dependencies": {
     "echarts": "5.6.0",
@@ -22,6 +23,7 @@
     "tdesign-react": "1.19.0"
   },
   "devDependencies": {
+    "@playwright/test": "1.65.1",
     "@testing-library/jest-dom": "6.6.3",
     "@testing-library/react": "16.0.1",
     "@testing-library/user-event": "14.5.2",

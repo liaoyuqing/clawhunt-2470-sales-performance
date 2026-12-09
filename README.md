@@ -7,17 +7,26 @@
 
 - Node.js 18 及以上（实测 Node 26.13.1、npm 11.20.0）
 - 依赖见 `package.json`：react 18.3.1、react-dom 18.3.1、react-router-dom 6.26.2、tdesign-react 1.19.0、echarts 5.6.0
-- 开发依赖：vite 5.4.11、typescript 5.6.3、vitest 2.1.4、@testing-library/react 16.0.1、playwright 1.65.1
+- 开发依赖：vite 5.4.11、typescript 5.6.3、vitest 2.1.4、@testing-library/react 16.0.1、@playwright/test 1.65.1、playwright 1.65.1
 
 ## 安装与启动
 
+两类命令要分清：`npm ci` 只安装 npm 依赖，**不会下载浏览器二进制**；只有生成截图证据的 `npm run shot` 需要 Chromium，因此在首次截图前必须单独安装浏览器。
+
 ```bash
-npm install
-npm run dev      # 开发服务，端口 5288；终端会打印实际访问地址
-npm run build    # 类型检查 + 生产构建，产物在 dist/
-npm run preview  # 预览生产构建
+npm ci                                  # 按 package-lock.json 安装 npm 依赖（实测 218 个包）
+npx playwright install chromium         # 安装截图用 Chromium（等价于 npm run browser:install）
+
+npm run test                            # 单元/组件测试，不需要浏览器
+npm run typecheck                       # tsc --noEmit，不需要浏览器
+npm run build                           # 类型检查 + 生产构建，不需要浏览器
+
+npm run shot                            # Playwright 真实浏览器截图 + 断言，需要浏览器
+npm run dev                             # 开发服务，端口 5288；终端会打印实际访问地址
+npm run preview                         # 预览生产构建
 ```
 
+可复现顺序固定为：`npm ci` → `npx playwright install chromium`（或 `npm run browser:install`）→ `npm run shot`。只跑测试、类型检查或构建时，第一、二步之后即可，无需浏览器。
 打开终端输出的地址后访问 `/sales/performance`。仓库默认 `VITE_DATA_SOURCE=mock`（演示数据源），此时可用 `?view=` 切换演示身份：
 
 | 参数 | 身份 | 范围切换 |
@@ -35,7 +44,7 @@ npm run preview  # 预览生产构建
 - `VITE_DATA_SOURCE=http` 时，页面完全忽略 `?view=`，角色与可见范围只取自接口返回的 `viewer` 与 `scope` 字段；接口未返回角色时页面报错而不是降级放行。
 - 数据范围由后端裁定：页面只发送周期与范围意向，汇总值与明细列表一律使用接口返回值，前端不按本地角色扩大或过滤数据。顾问、主管、会所负责人的可见范围均在服务端校验。
 - 内容安全策略：`index.html` 直接声明 CSP，`vite.config.ts` 在构建/开发时按 `VITE_API_ORIGIN` 追加后端源；固定 `default-src 'self'`、`object-src 'none'`、`base-uri 'self'`、`frame-ancestors 'none'`、`form-action 'self'`，`connect-src` 与 `img-src` 在 `'self' data:` 之外仅追加 `VITE_API_ORIGIN` 配置的源，不写死任何主机名。
-- 仓库为公开仓库（工单交付方式要求提供仓库链接），仓库内仅含虚构数据（45 名虚构员工、4 个虚构会所与虚构企业），不含真实个人信息、凭据或外部密钥。
+- 仓库为公开仓库（工单交付方式要求提供仓库链接）。仓库内出现的所有企业名、会所名、员工名、合同编号与金额均为程序生成的虚构演示数据，不来自任何真实企业、组织或个人；公开仓库中不含任何真实个人信息、企业信息、凭据或外部密钥。演示数据包含 45 名虚构员工、4 个虚构会所与若干虚构企业。
 
 ## 页面结构与口径
 
@@ -71,6 +80,7 @@ npm run shot      # Playwright 真实浏览器截图，产物写入 evidence/ �
 ```
 
 - 组件测试位于 `src/sales/performance/__tests__/`，覆盖金额格式化、环比、卡片、排行榜、合同明细、周期切换、角色可见性、页面级渲染，以及 http 模式下忽略 URL 身份、CSP 指令集与登录态来源等安全用例。
+- 前置条件：`npm ci` 不安装浏览器，执行前必须先运行 `npx playwright install chromium`（或 `npm run browser:install`），否则会因找不到浏览器而失败。
 - `npm run shot` 会自行启动开发服务、按 AC 逐条截图并断言页面实测值（口径文字、卡片数量、本人行高亮、冲回金额与颜色、范围切换可见性），同时监听浏览器 page error，出现任何页面运行错误或断言不一致即以非零码退出。
 - 证据文件：`evidence/ac1.png`（顾问视角整页）、`evidence/ac2.png`（会所负责人排行榜，本人行高亮）、`evidence/ac3.png`（合同明细，冲回红色负数）、`evidence/supervisor-scope.png`（主管视角整页，含本人 / 团队 / 会所范围切换）、`evidence/trend-tooltip.png`（柱状图悬停提示）、`evidence/ac4-test-output.txt`（顾问视角无范围切换的组件测试日志）、`docs/checks/ac-states.log`（逐条状态表）。
 - `npm run checks` 依次执行测试、类型检查、构建与 AC4 定向测试，把真实输出写入 `docs/checks/test-run.log`、`docs/checks/tsc.log`、`docs/checks/build.log`、`evidence/ac4-test-output.txt`，每个文件末尾带 `EXIT_CODE=`；日志中的工程绝对路径已归一为 `.`。
